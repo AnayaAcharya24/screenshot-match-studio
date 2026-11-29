@@ -1,0 +1,3 @@
+DROP POLICY "Anyone reads settings" ON public.site_settings;
+CREATE POLICY "Public reads public settings" ON public.site_settings FOR SELECT TO anon, authenticated
+USING (key IN ('regOpen','regClose','submissionDeadline','shortlistDate','eventDate','finalDate','awardDate','venue','registrationFee','firstPrize','secondPrize','institution','address','facultyCoordinator','facultyPhone','contactEmail','studentCoordinators','contactPhone') OR public.has_role((select auth.uid()), 'admin'));

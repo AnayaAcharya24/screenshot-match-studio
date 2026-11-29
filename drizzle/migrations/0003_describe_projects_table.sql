@@ -1,0 +1,1 @@
+COMMENT ON TABLE public.projects IS 'Team project submissions';
