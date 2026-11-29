@@ -36,6 +36,13 @@
       "when": 1795985457256,
       "tag": "0004_appathon_core_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795987231153,
+      "tag": "0005_admin_panel",
+      "breakpoints": true
     }
   ]
 }

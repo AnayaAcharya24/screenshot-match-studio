@@ -41,6 +41,39 @@ export type Database = {
         }
         Relationships: []
       }
+      audit_log: {
+        Row: {
+          action: string
+          actor_email: string | null
+          actor_id: string | null
+          created_at: string
+          details: Json
+          id: string
+          target_id: string | null
+          target_type: string
+        }
+        Insert: {
+          action: string
+          actor_email?: string | null
+          actor_id?: string | null
+          created_at?: string
+          details?: Json
+          id?: string
+          target_id?: string | null
+          target_type: string
+        }
+        Update: {
+          action?: string
+          actor_email?: string | null
+          actor_id?: string | null
+          created_at?: string
+          details?: Json
+          id?: string
+          target_id?: string | null
+          target_type?: string
+        }
+        Relationships: []
+      }
       email_queue: {
         Row: {
           body: string
@@ -49,6 +82,7 @@ export type Database = {
           id: string
           kind: string
           registration_id: string | null
+          sent_at: string | null
           status: string
           subject: string
           to_email: string
@@ -60,6 +94,7 @@ export type Database = {
           id?: string
           kind: string
           registration_id?: string | null
+          sent_at?: string | null
           status?: string
           subject: string
           to_email: string
@@ -71,6 +106,7 @@ export type Database = {
           id?: string
           kind?: string
           registration_id?: string | null
+          sent_at?: string | null
           status?: string
           subject?: string
           to_email?: string
@@ -146,6 +182,72 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      judge_assignments: {
+        Row: {
+          created_at: string
+          id: string
+          judge_id: string
+          project_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          judge_id: string
+          project_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          judge_id?: string
+          project_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "judge_assignments_judge_id_fkey"
+            columns: ["judge_id"]
+            isOneToOne: false
+            referencedRelation: "judges"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "judge_assignments_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      judges: {
+        Row: {
+          affiliation: string | null
+          created_at: string
+          email: string | null
+          id: string
+          name: string
+          notes: string | null
+          updated_at: string
+        }
+        Insert: {
+          affiliation?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          name: string
+          notes?: string | null
+          updated_at?: string
+        }
+        Update: {
+          affiliation?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          name?: string
+          notes?: string | null
+          updated_at?: string
+        }
+        Relationships: []
       }
       projects: {
         Row: {
