@@ -93,7 +93,6 @@ function Gate({ signedInAs, onDemo }: { signedInAs: string | null; onDemo: () =>
           <div className="flex flex-wrap gap-x-2"><dt className="text-muted-foreground">Password:</dt><dd><code>{DEMO_ADMIN_PASSWORD}</code></dd></div>
         </dl>
         <p className="mt-3 text-xs leading-5 text-muted-foreground">Change or disable these demo credentials before any real deployment.</p>
-        <button className={cn(btnGhost, "mt-4 w-full py-2")} onClick={onDemo}>Explore Demo Mode with sample data</button>
       </div>
     </Shell0>
   );
@@ -109,17 +108,15 @@ const NAV = [
 ] as const;
 
 function AdminShell({ onExitDemo }: { onExitDemo: () => void }) {
-  const { mode, setMode, canLive, email } = useAdmin();
+  const { canLive, email } = useAdmin();
   const navigate = useNavigate();
   const signOut = async () => {
     if (canLive) await supabase.auth.signOut();
     onExitDemo();
     navigate({ to: "/admin" });
   };
-  const demo = mode === "demo";
   return (
     <div className="min-h-screen bg-lavender/60">
-      {demo && <div className="bg-[repeating-linear-gradient(135deg,oklch(0.75_0.14_75)_0_12px,oklch(0.8_0.13_80)_12px_24px)] px-4 py-1.5 text-center text-xs font-semibold text-ink"><span className="eyebrow">Demo Mode</span> · sample records only — nothing here is real or saved</div>}
       <div className="mx-auto grid max-w-[1400px] grid-cols-[minmax(0,1fr)] lg:grid-cols-[230px_minmax(0,1fr)]">
         <aside className="min-w-0 border-b border-border bg-card lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r">
           <div className="flex items-center justify-between gap-3 px-5 py-4 lg:block">
@@ -143,20 +140,12 @@ function AdminShell({ onExitDemo }: { onExitDemo: () => void }) {
               </li>
             </ul>
           </nav>
-          <div className="hidden space-y-3 px-5 py-4 lg:block">
+          <div className="space-y-3 border-t border-border px-5 py-4">
             <Link to="/admin/audit" className="flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground"><ScrollText className="size-3.5" aria-hidden />Audit log</Link>
             {email && canLive && <p className="truncate text-xs text-muted-foreground" title={email}>{email}</p>}
           </div>
         </aside>
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-card/70 px-5 py-3 backdrop-blur sm:px-8">
-            <div role="group" aria-label="Data mode" className="inline-flex rounded-md border border-border bg-card p-0.5">
-              <button aria-pressed={!demo} disabled={!canLive} onClick={() => setMode("live")} title={canLive ? undefined : "Sign in as an administrator to use Live Mode"}
-                className={cn("eyebrow rounded-sm px-3 py-1 text-[0.66rem]", !demo ? "bg-ink text-ink-foreground" : "text-muted-foreground disabled:opacity-50")}>● Live Mode</button>
-              <button aria-pressed={demo} onClick={() => setMode("demo")} className={cn("eyebrow rounded-sm px-3 py-1 text-[0.66rem]", demo ? "bg-amber-400 text-ink" : "text-muted-foreground")}>Demo Mode</button>
-            </div>
-            <Link to="/admin/audit" className="text-xs text-muted-foreground hover:text-foreground lg:hidden">Audit log</Link>
-          </div>
           <main className="px-5 py-8 sm:px-8"><Outlet /></main>
         </div>
       </div>

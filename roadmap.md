@@ -1,5 +1,11 @@
 # APPATHON Task List
 
+## Final Admin Panel corrections
+
+- [ ] Replace separate registration details with inline expandable cards and persistent status actions.
+- [ ] Remove visible Demo/Live switching and the separate demo-entry button while preserving data isolation.
+- [ ] Keep exactly the three existing sample registrations and verify desktop/mobile interactions.
+
 ## Current portal and email preparation
 
 - [x] Preserve the working Admin Panel and isolated Demo Mode.

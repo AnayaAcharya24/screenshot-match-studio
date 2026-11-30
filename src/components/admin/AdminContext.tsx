@@ -14,7 +14,7 @@ export type Mode = "live" | "demo";
 type AnnouncementInput = { id?: string; title: string; body: string; pinned: boolean; published: boolean };
 
 type Ctx = {
-  mode: Mode; setMode: (m: Mode) => void; canLive: boolean; email: string | null;
+  mode: Mode; canLive: boolean; email: string | null;
   data: AdminData | undefined; loading: boolean; error: boolean;
   audit: AuditRow[] | undefined;
   actions: {

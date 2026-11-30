@@ -23,11 +23,10 @@ export function StatusBadge({ status }: { status: string }) {
 }
 
 export function PageTitle({ num, title, intro, children }: { num: string; title: string; intro?: ReactNode; children?: ReactNode }) {
-  const { mode } = useAdmin();
   return (
     <div className="mb-6 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 border-b border-border pb-5">
       <div className="min-w-0">
-        <p className="eyebrow text-primary">{num} · {mode === "demo" ? "Demo Mode" : "Live Mode"}</p>
+        <p className="eyebrow text-primary">{num}</p>
         <h1 className="mt-1 font-display text-4xl">{title}</h1>
         {intro && <p className="mt-1 text-sm text-muted-foreground">{intro}</p>}
       </div>
