@@ -163,7 +163,7 @@ export function AdminProvider({ canLive, email, children }: { canLive: boolean; 
         logDemo("email.retry", "email", id);
         return demoOk("Queued again — no email is sent in Demo Mode");
       }
-      await runLive(() => fns.retry({ data: { id } }), "Queued again");
+      await runLive(() => fns.retry({ data: { id } }), "Queued again — delivery is not configured");
     },
   };
 

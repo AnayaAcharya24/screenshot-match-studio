@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## APPATHON architecture
+
+- Keep Admin Demo Mode in browser memory only; every Live Mode read or mutation must pass the server-side administrator role check so evaluation access cannot reach production records.
+- Keep Resend credentials and queue processing in server-only modules; delivery stays disabled until a verified sender, secure key, authorised worker caller, and explicit activation are configured.

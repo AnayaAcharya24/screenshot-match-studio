@@ -15,6 +15,7 @@ const EXPLORE = [
   { to: "/faq", label: "FAQ" },
   { to: "/contact", label: "Contact" },
   { to: "/privacy", label: "Privacy & Consent" },
+  { to: "/admin", label: "Admin Portal" },
 ] as const;
 
 const linkCls = "text-ink-foreground/80 hover:text-ink-foreground";

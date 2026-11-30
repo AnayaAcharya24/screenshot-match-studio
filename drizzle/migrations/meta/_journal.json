@@ -43,6 +43,13 @@
       "when": 1795987231153,
       "tag": "0005_admin_panel",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796000373042,
+      "tag": "0006_prepare_email_delivery_status",
+      "breakpoints": true
     }
   ]
 }

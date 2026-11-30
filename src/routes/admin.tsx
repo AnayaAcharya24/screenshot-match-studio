@@ -8,6 +8,7 @@ import { adminWhoAmI } from "@/lib/admin-panel.functions";
 import { AdminProvider, useAdmin } from "@/components/admin/AdminContext";
 import { btnGhost, btnPrimary, inputSm } from "@/components/admin/ui";
 import { Wordmark } from "@/components/site/Wordmark";
+import { DEMO_ADMIN_EMAIL, DEMO_ADMIN_PASSWORD, isDemoAdminCredentials, isDemoAdminEmail } from "@/lib/admin-access";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/admin")({
@@ -53,6 +54,13 @@ function Gate({ signedInAs, onDemo }: { signedInAs: string | null; onDemo: () =>
   const [err, setErr] = useState<string | null>(null);
   const submit = async (e: FormEvent) => {
     e.preventDefault(); setBusy(true); setErr(null);
+    // Reserved evaluation credentials never call the live authentication service.
+    if (isDemoAdminEmail(email)) {
+      setBusy(false);
+      if (isDemoAdminCredentials(email, password)) onDemo();
+      else setErr("Those demo credentials didn't match. Use the evaluation details shown below.");
+      return;
+    }
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
     setBusy(false);
     if (error) setErr("That email and password didn't match an account.");
@@ -61,10 +69,12 @@ function Gate({ signedInAs, onDemo }: { signedInAs: string | null; onDemo: () =>
     <Shell0>
       <Wordmark />
       <p className="eyebrow mt-6 text-primary">Organiser's desk</p>
-      <h1 className="mt-1 font-display text-4xl">Admin Panel</h1>
+      <h1 className="mt-1 font-display text-4xl">Admin Portal</h1>
+      <p className="mt-3 text-sm leading-6 text-muted-foreground">Password-protected. This demo login is for evaluation only — in production, admin sign-in uses Lovable Cloud Auth with role-based access.</p>
       {signedInAs ? (
         <div className="mt-5 space-y-4 text-sm">
           <p>You're signed in as <strong>{signedInAs}</strong>, but this account doesn't have administrator access.</p>
+          <p className="text-muted-foreground">Live Mode requires an authorised administrator account with the admin role.</p>
           <button className={btnGhost} onClick={() => supabase.auth.signOut()}>Sign out</button>
         </div>
       ) : (
@@ -72,13 +82,18 @@ function Gate({ signedInAs, onDemo }: { signedInAs: string | null; onDemo: () =>
           <div><label htmlFor="ad-email" className="mb-1 block text-sm font-medium">Email</label><input id="ad-email" type="email" required autoComplete="username" className={inputSm} value={email} onChange={(e) => setEmail(e.target.value)} /></div>
           <div><label htmlFor="ad-pass" className="mb-1 block text-sm font-medium">Password</label><input id="ad-pass" type="password" required autoComplete="current-password" className={inputSm} value={password} onChange={(e) => setPassword(e.target.value)} /></div>
           {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
-          <button type="submit" disabled={busy} className={cn(btnPrimary, "w-full py-2")}>{busy ? "Signing in…" : "Sign in"}</button>
-          <p className="text-xs text-muted-foreground">Administrator accounts are set up by the organisers. There is no public sign-up.</p>
+          <button type="submit" disabled={busy} className={cn(btnPrimary, "w-full py-2")}>{busy ? "Signing in…" : "Sign in to Admin"}</button>
+          <p className="text-xs leading-5 text-muted-foreground">Live Mode requires an authorised administrator account and role. Administrator accounts are configured manually; there is no public sign-up.</p>
         </form>
       )}
-      <div className="mt-6 border-t border-dashed border-paper-edge pt-5">
-        <p className="font-hand text-lg text-primary">Presenting? No account needed —</p>
-        <button className={cn(btnGhost, "mt-2 w-full py-2")} onClick={onDemo}>Explore Demo Mode with sample data</button>
+      <div className="mt-6 rounded-md border border-dashed border-paper-edge bg-card/50 p-4">
+        <h2 className="font-display text-2xl">Demo credentials — for evaluation only</h2>
+        <dl className="mt-3 space-y-1.5 text-sm">
+          <div className="flex flex-wrap gap-x-2"><dt className="text-muted-foreground">Email:</dt><dd><code>{DEMO_ADMIN_EMAIL}</code></dd></div>
+          <div className="flex flex-wrap gap-x-2"><dt className="text-muted-foreground">Password:</dt><dd><code>{DEMO_ADMIN_PASSWORD}</code></dd></div>
+        </dl>
+        <p className="mt-3 text-xs leading-5 text-muted-foreground">Change or disable these demo credentials before any real deployment.</p>
+        <button className={cn(btnGhost, "mt-4 w-full py-2")} onClick={onDemo}>Explore Demo Mode with sample data</button>
       </div>
     </Shell0>
   );
@@ -105,8 +120,8 @@ function AdminShell({ onExitDemo }: { onExitDemo: () => void }) {
   return (
     <div className="min-h-screen bg-lavender/60">
       {demo && <div className="bg-[repeating-linear-gradient(135deg,oklch(0.75_0.14_75)_0_12px,oklch(0.8_0.13_80)_12px_24px)] px-4 py-1.5 text-center text-xs font-semibold text-ink"><span className="eyebrow">Demo Mode</span> · sample records only — nothing here is real or saved</div>}
-      <div className="mx-auto grid max-w-[1400px] lg:grid-cols-[230px_minmax(0,1fr)]">
-        <aside className="border-b border-border bg-card lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-[minmax(0,1fr)] lg:grid-cols-[230px_minmax(0,1fr)]">
+        <aside className="min-w-0 border-b border-border bg-card lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r">
           <div className="flex items-center justify-between gap-3 px-5 py-4 lg:block">
             <Link to="/" aria-label="Appathon home"><Wordmark /></Link>
             <p className="eyebrow text-[0.62rem] text-muted-foreground lg:mt-2">Organiser's control desk</p>

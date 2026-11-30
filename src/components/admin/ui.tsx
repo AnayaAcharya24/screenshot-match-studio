@@ -11,6 +11,7 @@ export const inputSm = "block w-full rounded-md border border-input bg-card px-3
 const tone: Record<string, string> = {
   pending: "bg-amber-50 text-amber-800 border-amber-200",
   queued: "bg-amber-50 text-amber-800 border-amber-200",
+  sending: "bg-violet-50 text-violet-800 border-violet-200",
   approved: "bg-emerald-50 text-emerald-800 border-emerald-200",
   sent: "bg-emerald-50 text-emerald-800 border-emerald-200",
   rejected: "bg-red-50 text-red-800 border-red-200",
